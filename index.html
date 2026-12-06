@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaitanya Suryan — Growth, Product &amp; Builder Portfolio</title>
+<meta name="description" content="Chaitanya Suryan, IIT Bombay. Growth intern at Seekho: 1,750+ ads tested, CAC down 32%. I find what moves a business number, then build the thing that moves it.">
+<meta property="og:title" content="Chaitanya Suryan — Portfolio">
+<meta property="og:description" content="Growth, product and AI-built tools. IIT Bombay.">
+<meta property="og:image" content="https://chaitanyayes.github.io/me.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="me.jpg">
+<style>
+  :root {
+    --bg: #050505; --card: #0f1115; --card2: #14171c;
+    --text: #f9fafb; --text2: #9ca3af; --text3: #6b7280;
+    --accent: #f3f4f6; --border: rgba(255,255,255,0.06); --border-hover: rgba(255,255,255,0.28);
+    --radius: 14px; --radius-lg: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body::before { /* film grain */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  nav.scrolled { background: rgba(5,5,5,.72); backdrop-filter: blur(14px); border-color: var(--border); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .brand .mono { width: 30px; height: 30px; border-radius: 8px; background: #fff; color: #000; display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
+  .links { display: flex; gap: 6px; align-items: center; }
+  .links a { font-size: .88rem; color: var(--text2); padding: 6px 12px; border-radius: 8px; transition: color .2s; }
+  .links a:hover { color: var(--text); }
+  .links a.cta { background: #fff; color: #000; font-weight: 600; }
+  @media (max-width: 760px) { .links a:not(.cta) { display: none; } }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 96px 0 64px; }
+  .hero-bg { position: absolute; inset: 0; background: url('me.jpg') center 28%/cover no-repeat; filter: grayscale(1) contrast(1.05); opacity: .72; }
+  .hero-bg::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, transparent 0%, rgba(5,5,5,.55) 55%, var(--bg) 100%), linear-gradient(to bottom, rgba(5,5,5,.2), rgba(5,5,5,.35) 50%, var(--bg)); }
+  .hero-grid { position: absolute; inset: 0; opacity: .5; pointer-events: none; }
+  .hero-inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero-inner > * { opacity: 0; animation: up .8s cubic-bezier(.16,1,.3,1) forwards; }
+  .hero-inner > *:nth-child(2) { animation-delay: .12s; } .hero-inner > *:nth-child(3) { animation-delay: .24s; }
+  .hero-inner > *:nth-child(4) { animation-delay: .36s; } .hero-inner > *:nth-child(5) { animation-delay: .48s; }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .badge { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; padding: 6px 14px; border-radius: 99px; background: rgba(255,255,255,.06); border: 1px solid var(--border-hover); backdrop-filter: blur(6px); margin-bottom: 22px; }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+  .hero h1 { font-size: clamp(2.5rem, 6.5vw, 4.6rem); font-weight: 700; line-height: 1.05; margin-bottom: 14px; }
+  .hero h1 span { color: #cbd5e1; background: linear-gradient(180deg, #fff, #9ca3af); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-role { font-size: 1.12rem; color: var(--text2); font-weight: 500; margin-bottom: 14px; }
+  .hero-role b { color: var(--text); font-weight: 600; }
+  .hero-tag { color: var(--text2); max-width: 560px; margin: 0 auto 34px; font-size: 1.04rem; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: .92rem; transition: transform .2s, background .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.solid { background: #fff; color: #000; }
+  .btn.ghost { border: 1px solid var(--border-hover); background: rgba(255,255,255,.04); }
+  .btn.ghost:hover { border-color: #fff; }
+  .scroll { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text3); }
+
+  /* SECTIONS */
+  section.block { padding: 110px 0; }
+  .eyebrow { font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; }
+  .title { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 700; margin-bottom: 14px; }
+  .lede { color: var(--text2); max-width: 620px; margin-bottom: 44px; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color .25s, transform .25s; }
+  .card:hover { border-color: var(--border-hover); }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
+  .about p { color: var(--text2); margin-bottom: 16px; font-size: 1.03rem; }
+  .about p b { color: var(--text); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat { padding: 24px; }
+  .stat .n { font-family: 'Space Grotesk'; font-size: 2.1rem; font-weight: 700; line-height: 1.1; }
+  .stat .l { color: var(--text2); font-size: .86rem; margin-top: 4px; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+  /* EDUCATION */
+  .edu { display: flex; justify-content: space-between; gap: 24px; padding: 30px; flex-wrap: wrap; }
+  .edu h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .edu .m { color: var(--text2); }
+  .edu .r { text-align: right; } .edu .r b { font-family: 'Space Grotesk'; font-size: 1.3rem; display: block; }
+
+  /* SKILLS */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { cursor: pointer; padding: 10px 16px; border-radius: 99px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; font-size: .9rem; transition: all .2s; user-select: none; }
+  .chip:hover { border-color: var(--border-hover); }
+  .chip.on { background: #fff; color: #000; border-color: #fff; }
+  .skill-detail { margin-top: 18px; min-height: 76px; padding: 18px 22px; color: var(--text2); border-radius: var(--radius); border: 1px dashed var(--border-hover); }
+  .skill-detail b { color: var(--text); }
+
+  /* PROJECTS */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .proj { padding: 26px; display: flex; flex-direction: column; }
+  .proj:hover { transform: translateY(-3px); }
+  .proj .vis { height: 150px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border); background: #0a0b0e; overflow: hidden; position: relative; }
+  .proj .k { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+  .proj h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  .proj p { color: var(--text2); font-size: .94rem; margin-bottom: 16px; }
+  .proj .metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .metric { font-size: .78rem; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,.06); color: #e5e7eb; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tag { font-size: .74rem; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border); color: var(--text2); }
+  .proj .foot { margin-top: auto; display: flex; gap: 10px; }
+  .proj .foot a, .proj .foot span { font-size: .84rem; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border-hover); }
+  .proj .foot a:hover { background: #fff; color: #000; }
+  .proj .foot span { color: var(--text3); border-style: dashed; }
+  @media (max-width: 860px) { .projects { grid-template-columns: 1fr; } }
+
+  /* EXPERIENCE */
+  .xp { display: grid; gap: 16px; }
+  .job { padding: 26px 28px; cursor: pointer; }
+  .job .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+  .job h3 { font-size: 1.2rem; }
+  .job .co { color: var(--text2); font-weight: 500; }
+  .job .when { color: var(--text3); font-size: .86rem; white-space: nowrap; }
+  .job ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+  .job li { color: var(--text2); padding-left: 18px; position: relative; font-size: .95rem; }
+  .job li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .55; }
+  .job li b { color: var(--text); font-weight: 600; }
+  .job .more { display: none; }
+  .job.open .more { display: grid; }
+  .job .hint { margin-top: 12px; font-size: .8rem; color: var(--text3); }
+  .job.open .hint { display: none; }
+  .lor { margin-top: 12px; font-size: .84rem; color: #d1d5db; padding: 8px 12px; border-left: 2px solid #fff; background: rgba(255,255,255,.04); border-radius: 0 8px 8px 0; }
+  .incoming { font-size: .7rem; padding: 2px 8px; border-radius: 6px; background: #fff; color: #000; font-weight: 600; margin-left: 8px; vertical-align: middle; }
+
+  /* CONTACT */
+  .contact { text-align: center; padding: 64px 28px; }
+  .contact .mail { font-family: 'Space Grotesk'; font-size: clamp(1.1rem, 3vw, 1.7rem); margin: 10px 0 28px; display: inline-block; border-bottom: 1px solid var(--border-hover); }
+  footer { text-align: center; color: var(--text3); font-size: .8rem; padding: 34px 0 44px; }
+  @media (prefers-reduced-motion: reduce) { .reveal, .hero-inner > * { opacity: 1; transform: none; animation: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#home" class="brand" aria-label="Chaitanya Suryan, back to top"><span class="mono">CS</span>Chaitanya Suryan</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact" class="cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <svg class="hero-grid" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 610 C 300 520, 520 700, 760 560 S 1100 480, 1200 520" stroke="url(#g)" fill="none"/>
+    <path d="M0 660 C 280 600, 560 760, 800 620 S 1080 560, 1200 600" stroke="url(#g)" fill="none"/>
+    <path d="M0 250 C 260 330, 520 170, 760 260 S 1060 330, 1200 280" stroke="url(#g)" fill="none"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="badge"><i></i>Open to Product, Growth &amp; Analyst Roles</div>
+    <h1>Hi, I'm <span>Chaitanya Suryan</span></h1>
+    <div class="hero-role">4th Year Undergraduate · <b>IIT Bombay</b></div>
+    <p class="hero-tag">I find what actually moves a business number, then build the thing that moves it: ad systems, AI agents and tools people use every day.</p>
+    <div class="btns">
+      <a class="btn solid" href="chaitanya_resume.pdf" target="_blank" rel="noopener">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Resume</a>
+      <a class="btn ghost" href="#contact">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll">Scroll</div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="eyebrow">About me</div>
+      <h2 class="title">Growth with a builder's toolkit</h2>
+      <p>I'm a final-year B.Tech. student at IIT Bombay who ended up loving the business side: finding the one lever that moves CAC, installs or retention, and pulling it with data.</p>
+      <p>At <b>Seekho</b> I ran testing-to-scale for the business category on Meta, tested <b>1,750+ ads</b> and cut <b>CAC by 32%</b> while spend grew. My AVP gave me a letter of recommendation for <b>intellectual honesty</b>: I call a proof of concept a proof of concept.</p>
+      <p>When something annoys me, I build the fix: a reconciliation agent, a placement-season bot my batchmates rely on, and a lyrics app I use every day.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="card stat"><div class="n">1,750+</div><div class="l">Ads taken through testing-to-scale</div></div>
+      <div class="card stat"><div class="n">−32%</div><div class="l">CAC in Seekho's business category</div></div>
+      <div class="card stat"><div class="n">2nd / 30</div><div class="l">Seekho AI Hackathon</div></div>
+      <div class="card stat"><div class="n">3</div><div class="l">Internships across growth, product and marketing</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="education" style="padding-top:20px">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Education</div>
+      <h2 class="title">Academic Background</h2>
+    </div>
+    <div class="card edu reveal">
+      <div><h3>Indian Institute of Technology Bombay</h3><div class="m">Bachelor of Technology (B.Tech.)</div><div class="m" style="margin-top:6px;font-size:.9rem">94.2% in CBSE Class X and XII · 20 AA/AB grades at IITB</div></div>
+      <div class="r"><b>8.34 / 10</b><span class="m">CPI · Expected May 2027</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills" style="padding-top:20px">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">What I use</div>
+      <h2 class="title">Skills &amp; Tools</h2>
+      <p class="lede">Built through internships and side projects. Tap a skill to see where I used it.</p>
+    </div>
+    <div class="chips reveal" id="chips"></div>
+    <div class="skill-detail reveal" id="skillDetail">Tap a skill above.</div>
+  </div>
+</section>
+
+<section class="block" id="projects" style="padding-top:20px">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">My work</div>
+      <h2 class="title">Featured Projects</h2>
+      <p class="lede">Work from internships, coursework and clubs, plus tools I built because something annoyed me.</p>
+    </div>
+    <div class="projects">
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-opacity=".5"><rect x="20" y="55" width="70" height="40" rx="8"/><rect x="120" y="55" width="70" height="40" rx="8"/><rect x="220" y="55" width="70" height="40" rx="8"/><rect x="320" y="55" width="62" height="40" rx="8" stroke-opacity=".9"/><path d="M90 75h30M190 75h30M290 75h30"/></g>
+          <g fill="#9ca3af" font-family="Inter" font-size="10" text-anchor="middle"><text x="55" y="79">Scrape</text><text x="155" y="79">Score /10</text><text x="255" y="79">Script</text><text x="351" y="79" fill="#fff">Ad</text></g>
+          <text x="200" y="128" fill="#6b7280" font-family="Inter" font-size="10" text-anchor="middle">₹4,500 → ₹650 per ad · 48 hrs → 30 min</text></svg></div>
+        <div class="k">Seekho Hackathon · 2nd of 30</div>
+        <h3>AI Ad Pipeline</h3>
+        <p>An end-to-end ad maker. Scraped trending reels are scored against a rubric learned from Seekho's top 150 ads, then turned into scripts and Gemini storyboards in clone, cartoon or ASMR styles for automated voiceover and editing.</p>
+        <div class="metrics"><span class="metric">−86% cost per ad</span><span class="metric">48 hrs → 30 min</span><span class="metric">₹46M/yr projected</span></div>
+        <div class="tags"><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">ElevenLabs</span><span class="tag">Shotstack</span><span class="tag">Scraping</span></div>
+        <div class="foot"><span>Internal to Seekho</span></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true"><circle cx="110" cy="75" r="44" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M110 31 A44 44 0 0 1 152 88 L110 75Z" fill="#fff" fill-opacity=".55"/><path d="M152 88 A44 44 0 0 1 80 108 L110 75Z" fill="#fff" fill-opacity=".25"/><g font-family="Inter" font-size="11" fill="#9ca3af"><text x="190" y="55">8 green investments</text><text x="190" y="77">3 asset classes</text><text x="190" y="99" fill="#fff">target +2% alpha</text></g></svg></div>
+        <div class="k">Finance · Sustainability Cell</div>
+        <h3>ESG Fund Pitch</h3>
+        <p>Structured an INR 100M sustainable portfolio across 3 asset classes, scored 8 green investments on return, risk and impact, and benchmarked it against 3 Indian ESG peer funds. Delivered as a 12-slide deck and a 3-page note.</p>
+        <div class="metrics"><span class="metric">INR 100M portfolio</span><span class="metric">+2% alpha target</span><span class="metric">3 peer funds</span></div>
+        <div class="tags"><span class="tag">Financial modelling</span><span class="tag">Asset allocation</span><span class="tag">ESG</span></div>
+        <div class="foot"><span>Deck on request</span></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true"><path d="M20 110 L60 95 L90 105 L130 70 L170 80 L210 50 L250 65 L290 40 L330 55 L380 30" fill="none" stroke="#fff" stroke-opacity=".6"/><g fill="#fff"><circle cx="130" cy="70" r="3"/><circle cx="290" cy="40" r="3"/></g><g font-family="Inter" font-size="10" fill="#9ca3af"><text x="121" y="60">buy</text><text x="281" y="30">sell</text><text x="20" y="138">state → action → reward</text></g></svg></div>
+        <div class="k">Reinforcement learning · FinClub</div>
+        <h3>FinSearch</h3>
+        <p>A reinforcement learning trading agent: a modular Deep Q-Network with a custom state, action and reward design for risk-adjusted returns, benchmarked against PPO and A2C.</p>
+        <div class="metrics"><span class="metric">DQN vs PPO vs A2C</span><span class="metric">risk-adjusted reward</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">OpenAI Gym</span></div>
+        <div class="foot"><a href="https://github.com/chaitanyayes/Finsearch" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".5"><rect x="40" y="25" width="90" height="100" rx="8"/><rect x="62" y="45" width="46" height="56" rx="20" stroke-dasharray="3 3"/></g><path d="M140 75h50" stroke="#fff" stroke-opacity=".4"/><text x="200" y="74" fill="#fff" font-family="Space Grotesk" font-size="26">84.6%</text><text x="200" y="94" fill="#6b7280" font-family="Inter" font-size="10">real vs. fake accuracy</text></svg></div>
+        <div class="k">Computer vision · DS303</div>
+        <h3>Deepfake Detection</h3>
+        <p>Frame-level deepfake detection on real vs. synthetic video. Faces are isolated with OpenCV, FFmpeg and MTCNN, turned into 11-D texture and edge features, and classified by a CNN and Random Forest ensemble.</p>
+        <div class="metrics"><span class="metric">84.6% accuracy</span><span class="metric">SDFVD dataset</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MTCNN</span><span class="tag">FFmpeg</span></div>
+        <div class="foot"><span>Course project</span></div>
+      </article>
+
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-opacity=".45"><circle cx="150" cy="75" r="42"/><circle cx="210" cy="75" r="42"/><circle cx="180" cy="40" r="42" transform="translate(0,20)"/></g>
+          <g fill="#9ca3af" font-family="Inter" font-size="10"><text x="70" y="128">Orders</text><text x="265" y="128">Bank</text><text x="160" y="18">Settlements</text></g>
+          <text x="330" y="70" fill="#fff" font-family="Space Grotesk" font-size="22">26/27</text><text x="330" y="88" fill="#6b7280" font-family="Inter" font-size="10">resolved</text></svg></div>
+        <div class="k">Fintech · AI agent</div>
+        <h3>Recon</h3>
+        <p>A three-way reconciliation agent for Indian merchants: orders, Razorpay settlements and the bank statement together. Only the 2 exception types that need judgment go to an LLM; the other 4 are solved exactly by rules, and every match is re-checked.</p>
+        <div class="metrics"><span class="metric">26/27 resolved</span><span class="metric">40/40 correctly declined</span><span class="metric">0 false matches</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Claude Haiku</span><span class="tag">Evaluation</span><span class="tag">Razorpay</span></div>
+        <div class="foot"><a href="https://github.com/chaitanyayes/recon" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true">
+          <g stroke="#fff" stroke-opacity=".5"><path d="M30 120 L90 100 L150 105 L210 80 L270 60 L330 70 L370 40" fill="none"/></g>
+          <g fill="#fff"><circle cx="270" cy="60" r="3"/><circle cx="370" cy="40" r="3"/></g>
+          <path d="M30 120 L90 100 L150 105 L210 80 L270 60 L330 70 L370 40 L370 140 L30 140Z" fill="#fff" fill-opacity=".05"/>
+          <text x="30" y="30" fill="#9ca3af" font-family="Inter" font-size="10">Who churns if price goes up?</text></svg></div>
+        <div class="k">Subscriptions · AI agent</div>
+        <h3>Headroom</h3>
+        <p>A mandate-health agent for Indian subscription businesses. It predicts which subscribers break when you raise prices, and scores its own recommendations against ground truth before you trust them.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Simulation</span><span class="tag">LLM agents</span><span class="tag">Pricing</span></div>
+        <div class="foot"><a href="https://github.com/chaitanyayes/headroom" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-opacity=".45"><rect x="24" y="30" width="120" height="90" rx="10"/></g>
+          <g fill="#6b7280" font-family="Inter" font-size="9"><text x="36" y="52">New PPT: 4:30 PM</text><text x="36" y="70">JAF deadline 11:59</text><text x="36" y="88">Test link…</text></g>
+          <path d="M150 75h40" stroke="#fff" stroke-opacity=".5"/>
+          <g font-family="Inter" font-size="10" fill="#d1d5db"><text x="200" y="45">→ joins Teams / Meet / Zoom</text><text x="200" y="75">→ sorts into JAF · PPT · Tests</text><text x="200" y="105">→ 3 AM test digest</text></g></svg></div>
+        <div class="k">Automation · Telegram</div>
+        <h3>Placement Agent</h3>
+        <p>An always-on agent that watches the IIT Bombay placements Telegram feed, joins company presentations on Teams, Meet, Webex and Zoom by itself, and feeds a sorted group my batchmates use through placement season.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Telethon</span><span class="tag">Browser automation</span><span class="tag">Windows tasks</span></div>
+        <div class="foot"><span>Private repo</span></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true">
+          <rect x="6" y="6" width="388" height="138" rx="10" fill="none" stroke="#fff" stroke-opacity=".12"/>
+          <path d="M6 40 V16 Q6 6 16 6 H120" stroke="#fff" stroke-width="2" fill="none" stroke-opacity=".8"/>
+          <text x="200" y="82" text-anchor="middle" font-family="Space Grotesk" font-size="22"><tspan fill="#fff">every word</tspan><tspan fill="#4b5563"> lights up</tspan></text></svg></div>
+        <div class="k">Open source · Desktop app</div>
+        <h3>LyricLight</h3>
+        <p>Word-by-word synced lyrics for whatever is playing on Windows, as a desktop overlay or a full-screen view with the music video blurred behind it and an edge light that moves with every word.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Qt Quick</span><span class="tag">Direct3D 11</span></div>
+        <div class="foot"><a href="https://github.com/chaitanyayes/lyriclight" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="vis"><svg viewBox="0 0 400 150" width="100%" height="100%" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-opacity=".45"><rect x="40" y="30" width="80" height="90" rx="8"/><rect x="280" y="30" width="80" height="90" rx="8"/></g>
+          <g fill="#9ca3af" font-family="Inter" font-size="11" text-anchor="middle"><text x="80" y="80">Attendance</text><text x="320" y="72">225+</text><text x="320" y="88">clients</text></g>
+          <path d="M130 75h140" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="200" y="66" fill="#6b7280" font-family="Inter" font-size="10" text-anchor="middle">1 hr/day → 0</text></svg></div>
+        <div class="k">Product · Fitness with Manvi</div>
+        <h3>Coach &amp; Client Manager</h3>
+        <p>The web app that runs a fitness studio: one-tap attendance for 5 coaches, renewal tracking with one-click WhatsApp reminders, and an AI layer that turns body measurements into client progress reports.</p>
+        <div class="tags"><span class="tag">Web app</span><span class="tag">WhatsApp</span><span class="tag">AI reports</span><span class="tag">Respond.io</span></div>
+        <div class="foot"><span>Client work</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience" style="padding-top:20px">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Career</div>
+      <h2 class="title">Work Experience</h2>
+      <p class="lede">Internships where I owned a number. Click a card for the full details.</p>
+    </div>
+    <div class="xp">
+
+      <article class="card job reveal" tabindex="0">
+        <div class="top"><div><h3>Growth Intern</h3><div class="co">Seekho · Series B edutainment app, 150K daily active users</div></div><div class="when">May '26 – Aug '26</div></div>
+        <ul>
+          <li>Owned Meta testing-to-scale for the business category across <b>1,750+ ads</b>: weekly spend <b>₹2.3M → ₹3M</b> with <b>CAC down 32%</b>.</li>
+          <li>Ran CTA A/B tests across <b>1.9M impressions</b>, cutting cost per install by <b>50%</b> and doubling the install rate.</li>
+        </ul>
+        <ul class="more">
+          <li>Ran the daily loop: ad sets of 3–4 hooks tested on a small audience for 3 days, promoted to the scaling campaign only if CAC and cancellation guardrails held, then daily budget calls to cut any ad whose CAC blew up.</li>
+          <li>Rebuilt a <b>216K-row</b> performance dashboard to query BigQuery directly, after it outgrew Google Sheets' import limits.</li>
+          <li>Piloted <b>Devotion</b>, a new ad sector, defining its positioning through competitor analysis and user research.</li>
+        </ul>
+        <div class="lor">Letter of Recommendation from the Associate Vice President for intellectual honesty and exceptional work.</div>
+        <div class="tags" style="margin-top:14px;margin-bottom:0"><span class="tag">Meta Ads</span><span class="tag">A/B testing</span><span class="tag">BigQuery</span><span class="tag">Redash</span><span class="tag">SQL</span><span class="tag">Creative strategy</span></div>
+        <div class="hint">Click for more ↓</div>
+      </article>
+
+      <article class="card job reveal" tabindex="0">
+        <div class="top"><div><h3>Product Intern</h3><div class="co">Fitness with Manvi</div></div><div class="when">Jan '26 – Apr '26</div></div>
+        <ul>
+          <li>Built the web app running <b>225+ active clients and 5 coaches</b>, with one-tap attendance and search.</li>
+          <li>Removed a 1 hr/day job of copying attendance from WhatsApp into Excel.</li>
+          <li>Added an AI layer that writes client progress reports from measurement data.</li>
+        </ul>
+        <ul class="more">
+          <li>Renewal tracking that surfaces clients due today, with a one-click WhatsApp reminder.</li>
+          <li>AI-powered Instagram DM automation on Respond.io to qualify and convert leads coming from Meta ads.</li>
+        </ul>
+        <div class="tags" style="margin-top:14px;margin-bottom:0"><span class="tag">Web app</span><span class="tag">Automation</span><span class="tag">AI</span><span class="tag">Respond.io</span></div>
+        <div class="hint">Click for more ↓</div>
+      </article>
+
+      <article class="card job reveal" tabindex="0">
+        <div class="top"><div><h3>Marketing Intern</h3><div class="co">GetAGrip</div></div><div class="when">Jul '25 – Dec '25</div></div>
+        <ul>
+          <li>Ran <b>40+ virtual sessions</b> across 3 community groups, improving weekly attendance stability by 15%.</li>
+          <li>Benchmarked 120+ posts against 5 competitors to set the monthly content and cadence playbook.</li>
+          <li>Synthesised 200+ user responses to prioritise beginner formats, lifting engagement by <b>18%</b>.</li>
+        </ul>
+        <div class="tags" style="margin-top:14px;margin-bottom:0"><span class="tag">Community</span><span class="tag">Content strategy</span><span class="tag">User research</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="card contact reveal">
+      <div class="eyebrow">Let's talk</div>
+      <h2 class="title">Get In Touch</h2>
+      <p class="lede" style="margin:0 auto 6px">Open to product, growth and business analyst roles, including with startups in Europe and the US. Reach me directly at</p>
+      <a class="mail" href="mailto:chaitanyasuryan1029@gmail.com">chaitanyasuryan1029@gmail.com</a>
+      <div class="btns">
+        <a class="btn solid" href="mailto:chaitanyasuryan1029@gmail.com">Email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/chaitanya-suryan-466409344/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/chaitanyayes" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="chaitanya_resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Chaitanya Suryan · Built from scratch, hosted on GitHub Pages</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.querySelectorAll('.job').forEach(j => {
+    if (!j.querySelector('.more')) return;
+    const t = () => j.classList.toggle('open');
+    j.addEventListener('click', t);
+    j.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+
+  const skills = {
+    'Meta Ads': 'Ran testing-to-scale for <b>1,750+ ads</b> in Seekho\'s business category, with daily budget calls on the scaling campaign.',
+    'A/B Testing': 'CTA test across <b>1.9M impressions</b> at Seekho halved cost per install; every new ad had to hold CAC and cancellation guardrails before it scaled.',
+    'SQL & BigQuery': 'Rebuilt a <b>216K-row</b> Seekho dashboard to query BigQuery directly instead of importing into Sheets.',
+    'Redash': 'Pulled ad and content performance at Seekho, and connected it to Claude for faster analysis.',
+    'CAC–LTV & Cohorts': 'Guardrails on CAC and cancellations decided which Seekho ads scaled; cut CAC by <b>32%</b> while spend grew.',
+    'Creative Strategy': 'Turned trending reels into ad ideas and scripts for Seekho’s business category, and scored reels against winning ads at the hackathon.',
+    'User & Competitor Research': 'Positioned Seekho\'s new Devotion sector; benchmarked 120+ posts against 5 competitors at GetAGrip.',
+    'Python': 'Recon, Headroom, LyricLight, the placement agent, the FinSearch RL agent and the DS303 deepfake model are all Python.',
+    'TensorFlow & OpenCV': 'Deep Q-Network trading agent for FinSearch; face extraction with OpenCV and MTCNN for DS303 deepfake detection.',
+    'Financial Modelling': 'INR 100M ESG portfolio for the Sustainability Cell, and the risk-adjusted reward design for the FinSearch trading agent.',
+    'LLM Agents': 'Recon sends only the judgment calls to Claude and verifies every answer; the hackathon pipeline scored reels against a learned rubric.',
+    'Claude, Gemini & GenAI tools': 'Gemini storyboards, ElevenLabs voiceover and Claude-written scripts in the Seekho hackathon pipeline.',
+    'MCP & API Integrations': 'Telegram (Telethon), Razorpay data formats, WhatsApp, Respond.io and Redash connections.',
+    'Excel & Sheets': 'Started at Fitness with Manvi\'s spreadsheets and replaced the manual parts with an app.'
+  };
+  const chips = document.getElementById('chips'), det = document.getElementById('skillDetail');
+  Object.entries(skills).forEach(([k, v]) => {
+    const c = document.createElement('button'); c.className = 'chip'; c.textContent = k; c.type = 'button';
+    c.onclick = () => { chips.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); det.innerHTML = '<b>' + k + ':</b> ' + v; };
+    chips.appendChild(c);
+  });
+</script>
+</body>
+</html>
